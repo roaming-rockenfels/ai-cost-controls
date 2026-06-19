@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-cost-controls"
+version = "0.1.0"
+description = "Framework-agnostic AI cost controls: per-client rate limiting, token budget tracking, and response caching with pluggable backends."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ray Ockenfels" }]
+keywords = ["ai", "cost-controls", "rate-limiting", "token-budget", "caching", "llm", "anthropic", "openai"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3 :: Only",
+    "Typing :: Typed",
+]
+dependencies = []  # zero runtime dependencies
+
+[project.urls]
+Homepage = "https://github.com/roaming-rockenfels/ai-cost-controls"
+Repository = "https://github.com/roaming-rockenfels/ai-cost-controls.git"
+Issues = "https://github.com/roaming-rockenfels/ai-cost-controls/issues"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-asyncio>=0.23", "ruff>=0.6", "mypy>=1.10"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ai_cost_controls"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "BLE", "RUF"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
