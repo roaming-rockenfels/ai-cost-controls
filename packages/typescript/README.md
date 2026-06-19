@@ -4,6 +4,10 @@ Framework-agnostic AI cost controls: per-user rate limiting, token budget tracki
 
 **Zero runtime dependencies.** Bring your own cache backend (ioredis, @upstash/redis, Cloudflare KV, etc.) or use the built-in in-memory backend.
 
+> This is the TypeScript implementation. A Python implementation with the same
+> model lives in [`packages/python`](../python). See the
+> [repository root](../../README.md) for an overview of both.
+
 ## Install
 
 ```bash

@@ -1,5 +1,18 @@
+# --- Node / TypeScript ---
 node_modules/
 dist/
 *.tgz
-.DS_Store
 coverage/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- OS ---
+.DS_Store
